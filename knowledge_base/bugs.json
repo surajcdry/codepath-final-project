@@ -1,0 +1,110 @@
+[
+  {
+    "id": "off_by_one_counter",
+    "title": "Off-by-One Counter Initialization",
+    "description": "A counter or attempts variable is initialized to 1 instead of 0, causing the first action to consume a slot before it happens.",
+    "pattern": "attempts = 1",
+    "fix": "Initialize the counter to 0 so the first real action is correctly counted.",
+    "category": "Logic Error",
+    "tags": ["counter", "attempts", "initialization", "off-by-one"]
+  },
+  {
+    "id": "swapped_comparison_hints",
+    "title": "Swapped High/Low Hints",
+    "description": "The directional hints for 'Too High' and 'Too Low' are reversed, so the player gets wrong feedback.",
+    "pattern": "if guess > secret: return 'Too Low'",
+    "fix": "Ensure guess > secret maps to 'Too High' and guess < secret maps to 'Too Low'.",
+    "category": "Logic Error",
+    "tags": ["comparison", "hints", "direction", "guess", "high", "low"]
+  },
+  {
+    "id": "type_coercion_comparison",
+    "title": "Type Coercion in Comparison",
+    "description": "A numeric value is converted to a string (or vice versa) before comparison, making all equality checks fail silently.",
+    "pattern": "str(secret)",
+    "fix": "Keep both sides of the comparison as the same type (int). Never coerce the secret to str.",
+    "category": "Type Error",
+    "tags": ["type", "string", "int", "coercion", "comparison", "str()"]
+  },
+  {
+    "id": "hardcoded_range",
+    "title": "Hardcoded Range Ignoring Difficulty",
+    "description": "The random number range or display string is hardcoded (e.g., 1-100) and does not change when difficulty is selected.",
+    "pattern": "random.randint(1, 100)",
+    "fix": "Use a function like get_range_for_difficulty() and pass the result to randint.",
+    "category": "Configuration Bug",
+    "tags": ["range", "difficulty", "hardcoded", "random", "randint"]
+  },
+  {
+    "id": "wrong_difficulty_range",
+    "title": "Incorrect Difficulty Range Values",
+    "description": "The hard difficulty uses a range that is too small (e.g., 1-50 instead of 1-500), making it easier than intended.",
+    "pattern": "if difficulty == 'Hard': return 1, 50",
+    "fix": "Set the Hard range to the intended larger value (e.g., 1-500).",
+    "category": "Configuration Bug",
+    "tags": ["difficulty", "hard", "range", "balance", "values"]
+  },
+  {
+    "id": "score_even_attempt_bug",
+    "title": "Score Adds Points on Wrong Guess (Even Attempt)",
+    "description": "Score logic applies a bonus on even-numbered attempts for wrong guesses instead of always applying a penalty.",
+    "pattern": "if attempt_number % 2 == 0: return current_score + 5",
+    "fix": "Always subtract a penalty for wrong guesses regardless of attempt number.",
+    "category": "Logic Error",
+    "tags": ["score", "penalty", "even", "attempt", "bonus", "wrong"]
+  },
+  {
+    "id": "incomplete_state_reset",
+    "title": "Incomplete Game State Reset on New Game",
+    "description": "The New Game handler resets the secret but forgets to reset status, score, or history, causing stale data to persist.",
+    "pattern": "st.session_state.secret = random.randint(...)",
+    "fix": "Reset all state fields: secret, attempts, score, status, and history.",
+    "category": "State Management Bug",
+    "tags": ["reset", "new game", "session_state", "status", "history", "score"]
+  },
+  {
+    "id": "game_over_no_status_reset",
+    "title": "Game Over Status Not Reset",
+    "description": "When starting a new game, the 'won' or 'lost' status is not cleared, so the game immediately ends again.",
+    "pattern": "# status not reset in new_game handler",
+    "fix": "Set st.session_state.status = 'playing' when resetting for a new game.",
+    "category": "State Management Bug",
+    "tags": ["status", "won", "lost", "reset", "session_state", "game over"]
+  },
+  {
+    "id": "missing_input_validation",
+    "title": "Missing Input Validation",
+    "description": "User input is passed directly to int() without checking for None, empty string, or non-numeric characters.",
+    "pattern": "guess = int(input_value)",
+    "fix": "Validate input with try/except and check for None/empty before conversion.",
+    "category": "Input Validation",
+    "tags": ["input", "validation", "int", "parse", "error", "exception"]
+  },
+  {
+    "id": "logic_in_ui_layer",
+    "title": "Business Logic Embedded in UI Layer",
+    "description": "Core game logic (comparisons, scoring, range) lives inside the UI file, making it impossible to test independently.",
+    "pattern": "# all logic in app.py",
+    "fix": "Move logic functions to a separate module (e.g., logic_utils.py) and import them.",
+    "category": "Architecture",
+    "tags": ["refactor", "separation", "logic", "ui", "test", "module"]
+  },
+  {
+    "id": "score_floor_missing",
+    "title": "Score Can Go Negative Without Floor",
+    "description": "Repeated wrong guesses can drive the score into negative territory with no minimum bound.",
+    "pattern": "return current_score - 5",
+    "fix": "Apply a floor: return max(0, current_score - 5) or set a minimum score.",
+    "category": "Logic Error",
+    "tags": ["score", "negative", "floor", "minimum", "penalty"]
+  },
+  {
+    "id": "session_state_key_collision",
+    "title": "Session State Key Collision on Difficulty Change",
+    "description": "Changing difficulty mid-game reuses the same session_state keys without reinitializing, causing the old game to continue.",
+    "pattern": "key=guess_input",
+    "fix": "Include difficulty in the widget key (e.g., key=f'guess_input_{difficulty}') to force re-render on change.",
+    "category": "State Management Bug",
+    "tags": ["session_state", "key", "difficulty", "collision", "widget", "streamlit"]
+  }
+]
