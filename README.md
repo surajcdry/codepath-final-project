@@ -5,12 +5,19 @@
 
 ---
 
-## 📺 Video Walkthrough
+## 🖼 Walkthrough
 
-> **[Add your Loom link here after recording]**
->
-> The walkthrough should show: end-to-end system run (2–3 inputs), RAG retrieval behavior,
-> full AI analysis with tool-call steps, and the reliability evaluation report.
+### Tab 1 — Play the Game
+![Play the Game](assets/screenshot_play.png)
+
+### Tab 2 — AI Bug Analyzer (RAG retrieval)
+![RAG Retrieval](assets/screenshot_rag.png)
+
+### Tab 2 — AI Bug Analyzer (full agent analysis)
+![AI Agent Analysis](assets/screenshot_agent.png)
+
+### Tab 3 — Reliability Evaluator
+![Reliability Evaluator](assets/screenshot_evaluator.png)
 
 ---
 
